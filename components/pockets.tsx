@@ -74,7 +74,7 @@ const pockets = [
 
 export function Pockets() {
   return (
-    <section id="what" className="overflow-x-clip bg-lilac-wash py-20 lg:py-28">
+    <section id="what" className="overflow-x-clip py-20 lg:py-28">
       <div className="shell">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] lg:text-6xl">

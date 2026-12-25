@@ -51,15 +51,19 @@ export function Nav() {
   const active = useActiveSection();
   const { sentinel, scrolled } = useScrolled();
   const solid = scrolled || open;
+  // Frosted while scrolling so the section colours show through, opaque behind the open menu
+  const surface = open
+    ? "border-ink/10 bg-paper text-ink"
+    : scrolled
+      ? "border-ink/10 bg-paper/65 text-ink backdrop-blur-lg backdrop-saturate-200 [@media(prefers-reduced-transparency:reduce)]:bg-paper"
+      : "on-violet border-white/15 text-white";
   const booking = usePathname() === "/book";
 
   return (
     <>
       <div ref={sentinel} aria-hidden="true" className="absolute top-0 h-3 w-px" />
       <header
-        className={`sticky top-0 z-40 border-b transition-colors duration-300 ${
-          solid ? "border-ink/10 bg-paper text-ink" : "on-violet border-white/15 text-white"
-        }`}
+        className={`sticky top-0 z-40 border-b transition-colors duration-300 ${surface}`}
         onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
       >
         <div className="shell flex h-[75px] items-center justify-between gap-6">

@@ -29,12 +29,16 @@ export function VerdictPill({ verdict }: { verdict: Verdict }) {
 export function Logo({ inverse = false }: { inverse?: boolean }) {
   return (
     <span className="flex items-center gap-2.5" translate="no">
-      <svg viewBox="0 0 34 26" className="h-6 w-8" aria-hidden="true">
+      <svg viewBox="0 0 34 26" className="h-8 w-[42px]" aria-hidden="true">
         <path d="M0 26V11a11 11 0 0 1 22 0v15z" fill="#ffc23d" />
         <path d="M12 26V11a11 11 0 0 1 22 0v15z" fill={inverse ? "#ffffff" : "#5a35d6"} />
         <path d="M12 26V11a11 11 0 0 1 5-9.2A11 11 0 0 1 22 11v15z" fill="#1b1530" />
       </svg>
-      <span className="font-display text-xl font-bold tracking-tight">SecondEmployee</span>
+      <span className="font-display text-lg font-bold leading-[0.95] tracking-tight">
+        Second
+        <br />
+        Employee
+      </span>
     </span>
   );
 }

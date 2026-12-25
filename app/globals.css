@@ -37,7 +37,7 @@
     -webkit-tap-highlight-color: rgb(90 53 214 / 0.15);
   }
   body {
-    background: var(--color-paper);
+    background-color: var(--color-paper);
     color: var(--color-ink);
   }
   h1, h2, h3 {
@@ -59,6 +59,20 @@
   max-width: 1400px;
   margin-inline: auto;
   padding-inline: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+/* No pattern: the page colour drifts slowly from paper through faint brand tints and back */
+@utility drift {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-paper) 14%,
+    #fff7f1 21%,
+    var(--color-lilac-wash) 31% 41%,
+    #fffaee 52%,
+    #f3f7ff 66%,
+    #fff5f8 82%,
+    var(--color-paper) 94%
+  );
 }
 
 @utility stitched {
@@ -111,6 +125,19 @@
     animation-delay: calc(var(--i) * 400ms);
   }
 
+  /* Answer cards: the next one slides over the last, then its example plays */
+  .rule-in { animation: rule-in 0.8s var(--ease-out-soft) both; }
+  .rule-out { animation: rule-out 0.8s var(--ease-out-soft) both; }
+  .rule-in .rule-rise {
+    animation: rule-rise 0.7s var(--ease-out-soft) both;
+    animation-delay: calc(180ms + var(--i, 0) * 90ms);
+  }
+  .rule-in .rule-type { animation: rule-type 0.9s steps(26) 0.5s both; }
+  .rule-in .rule-pop {
+    animation: rule-pop 0.5s var(--ease-out-soft) both;
+    animation-delay: calc(700ms + var(--i, 0) * 150ms);
+  }
+
   /* Cards lift out of their pockets as the section scrolls in */
   @supports (animation-timeline: view()) {
     .pocket-card {
@@ -121,6 +148,22 @@
   }
 }
 
+@keyframes rule-in {
+  from { transform: translateX(calc(var(--dir) * 100%)); }
+}
+@keyframes rule-out {
+  to { transform: translateX(calc(var(--dir) * -12%)) scale(0.94); visibility: hidden; }
+}
+@keyframes rule-rise {
+  from { opacity: 0; transform: translateY(28px); }
+}
+@keyframes rule-pop {
+  from { opacity: 0; transform: scale(0.8); }
+}
+@keyframes rule-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
 @keyframes deal {
   from { transform: translateY(420px); }
 }

@@ -1,11 +1,11 @@
 import { About } from "@/components/about";
+import { Answers } from "@/components/answers";
 import { Audit } from "@/components/audit";
 import { ClosingCta, Footer } from "@/components/closing";
 import { Hero } from "@/components/hero";
 import { Nav } from "@/components/nav";
 import { Pockets } from "@/components/pockets";
 import { Problem } from "@/components/problem";
-import { SpreadsheetRule } from "@/components/spreadsheet-rule";
 import { SkipLink } from "@/components/ui";
 
 export default function Home() {
@@ -13,11 +13,11 @@ export default function Home() {
     <>
       <SkipLink />
       <Nav />
-      <main id="main">
+      <main id="main" className="drift">
         <Hero />
         <Problem />
         <Pockets />
-        <SpreadsheetRule />
+        <Answers />
         <Audit />
         <About />
         <ClosingCta />
