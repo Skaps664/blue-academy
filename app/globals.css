@@ -112,6 +112,18 @@
     animation-delay: calc(1s + var(--i) * 180ms);
   }
 
+  .bloom-spin {
+    transform-box: view-box; /* fixed centre: the fill box shifts as the petals shrink */
+    transform-origin: center;
+    animation: bloom-spin 48s linear infinite;
+  }
+  .bloom-petal {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: bloom-petal 4.8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 600ms - 4.8s);
+  }
+
   .arch-stretch {
     transform-box: fill-box;
     transform-origin: top;
@@ -206,6 +218,13 @@
 @keyframes ring-pulse {
   0%, 70%, 100% { transform: scale(1); }
   30% { transform: scale(1.09); }
+}
+@keyframes bloom-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bloom-petal {
+  0%, 60%, 100% { transform: scale(1); }
+  30% { transform: scale(0.72); }
 }
 @keyframes arch-stretch {
   0%, 60%, 100% { transform: scaleY(1); }

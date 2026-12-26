@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play, Tag } from "@phosphor-icons/react";
 import { Arcs, Checker, Petals } from "./patterns";
 
-const SECONDS_PER_CARD = 7;
+const SECONDS_PER_CARD = 2;
 
 const answers = [
   {

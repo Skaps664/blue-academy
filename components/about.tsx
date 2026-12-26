@@ -1,6 +1,6 @@
 import Image from "next/image";
 import nicLogo from "@/public/nic-peshawar.png";
-import { Arches, Arcs } from "./patterns";
+import { Arcs, Bloom } from "./patterns";
 
 export function About() {
   return (
@@ -13,7 +13,7 @@ export function About() {
           <span className="relative">Cofounder</span>
         </li>
         <li className="relative mt-12 flex aspect-[3/4] flex-col justify-end overflow-clip rounded-panel bg-coral p-5 sm:p-7">
-          <Arches className="absolute inset-x-0 -top-2 w-full text-peach/70" />
+          <Bloom className="absolute -left-10 -top-10 w-[110%] text-peach/70" />
           <span className="relative font-display text-2xl font-bold sm:text-3xl">Musa</span>
           <span className="relative">Cofounder</span>
         </li>

@@ -59,3 +59,19 @@ export function Petals({ className = "" }: Props) {
     </svg>
   );
 }
+
+/** Eight rounded petals around a dot. The flower turns slowly while a dip travels round its petals. */
+export function Bloom({ className = "" }: Props) {
+  return (
+    <svg viewBox="0 0 160 160" fill="currentColor" aria-hidden="true" className={`overflow-visible ${className}`}>
+      <g className="bloom-spin">
+        <circle cx="80" cy="80" r="15" />
+        {Array.from({ length: 8 }, (_, i) => (
+          <g key={i} transform={`rotate(${i * 45} 80 80)`}>
+            <rect x="67.5" y="4" width="25" height="52" rx="12.5" className="bloom-petal" style={step(i)} />
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
